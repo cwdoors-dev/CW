@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Pricing Lookup</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #f8f9fb; color: #1a1a1a; }
+    .container { max-width: 760px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h1 { margin-top: 0; }
+    form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; align-items: end; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 0.25rem; color: #444; }
+    input { width: 100%; padding: 0.55rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    button { padding: 0.62rem 1rem; border: 0; border-radius: 6px; background: #1266f1; color: #fff; font-size: 1rem; cursor: pointer; }
+    .error { background: #ffe6e6; border: 1px solid #ffb3b3; color: #8c1d1d; padding: 0.7rem; border-radius: 6px; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border-bottom: 1px solid #e8e8e8; text-align: right; padding: 0.65rem; }
+    th:first-child, td:first-child { text-align: left; }
+    tfoot td { font-weight: bold; border-top: 2px solid #ccc; }
+    .muted { color: #666; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Glass Pricing Lookup</h1>
+    <p>Enter Sales Order and Line Number, then click Lookup.</p>
+
+    <form method="post">
+      <div>
+        <label for="sales_order_number">Sales Order (int)</label>
+        <input id="sales_order_number" name="sales_order_number" type="number" step="1" required value="{{ sales_order_number }}">
+      </div>
+      <div>
+        <label for="line_number">Line Number (int)</label>
+        <input id="line_number" name="line_number" type="number" step="1" required value="{{ line_number }}">
+      </div>
+      <div>
+        <button type="submit">Lookup</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if rows %}
+      <table>
+        <thead>
+          <tr>
+            <th>Row</th>
+            <th>List</th>
+            <th>Discounted</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ "%.2f"|format(row.list) }}</td>
+              <td>{{ "%.2f"|format(row.discounted) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Total</td>
+            <td>{{ "%.2f"|format(total_list) }}</td>
+            <td>{{ "%.2f"|format(total_discounted) }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    {% elif sales_order_number and line_number and not error %}
+      <p class="muted">No rows returned.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
