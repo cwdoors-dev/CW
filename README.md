@@ -16,7 +16,25 @@ Simple Flask web app that calls:
    - `ChargeValue` as **Discounted**
 5. Adds a **Total** row that sums `List` and `Discounted`.
 
-## Run locally
+## If you do NOT have this folder locally yet
+
+1. Create a folder, for example `C:\GlassPricingApp`.
+2. Put these files inside it:
+   - `app.py`
+   - `requirements.txt`
+   - `run_windows.bat`
+   - `templates\index.html`
+3. Double-click `run_windows.bat`.
+
+That batch file will:
+- create `.venv`
+- install dependencies
+- start the app
+
+Then open:
+- `http://localhost:5000`
+
+## Run locally (manual)
 
 ```bash
 python -m venv .venv
@@ -24,10 +42,6 @@ source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python app.py
 ```
-
-Then open:
-
-- `http://localhost:5000`
 
 ## Share on your network
 
@@ -45,4 +59,10 @@ You can override with environment variable:
 
 ```bash
 export CW_GLASS_CONNECTION_STRING='Data Source=...;Initial Catalog=...;Integrated Security=True'
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:CW_GLASS_CONNECTION_STRING = 'Data Source=...;Initial Catalog=...;Integrated Security=True'
 ```
